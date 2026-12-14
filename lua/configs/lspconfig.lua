@@ -26,41 +26,44 @@ local servers = {
     },
   },
   -- ansiblels = {},
+  arduino_language_server = {
+    cmd = {
+      "arduino-language-server",
+      "-cli",
+      vim.fn.exepath("arduino-cli") ~= "" and vim.fn.exepath("arduino-cli")
+        or "/opt/arduino-ide/resources/app/lib/backend/resources/arduino-cli",
+      "-cli-config",
+      vim.fn.expand("~/.arduinoIDE/arduino-cli.yaml"),
+      "-clangd",
+      "clangd",
+    },
+  },
   -- tflint = {},
-  -- clangd = {},
+  clangd = {
+    before_init = function(params)
+      -- Neovim advertises standard general.positionEncodings already.
+      params.capabilities.offsetEncoding = nil
+    end,
+  },
   -- cmake = {},
   rust_analyzer = {},
   -- puppet = {},
   -- pylsp = {},
   regols = {},
-  -- sqls = {},
+  sqls = {},
   lua_ls = {},
   -- terraformls = {},
   ts_ls = {},
   yamlls = {},
   briefls = {
-    default_config = {
-      cmd = {"briefls"},
-      filetypes = {'brief'},
-      root_dir = function(fname)
-        return vim.fs.root(fname, "brief")
-      end,
-      single_file_support = true,
-      capabilities = {
-        workspace = {
-          didChangeWatchedFiles = {
-            dynamicRegistration = true,
-          },
+    cmd = {"briefls"},
+    filetypes = {'brief'},
+    root_markers = {"brief"},
+    capabilities = {
+      workspace = {
+        didChangeWatchedFiles = {
+          dynamicRegistration = true,
         },
-      },
-    },
-    docs = {
-      description = [[
-      https://stash.msk.avito.ru/projects/GL/repos/briefls/browse
-      Language Server Protocol for Brief.
-      ]],
-      default_config = {
-        root_dir = [[root_pattern("brief")]],
       },
     },
   }

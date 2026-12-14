@@ -23,7 +23,7 @@ return {
   {
     "neovim/nvim-lspconfig",
     lazy = false,
-    event = { "BufReadPre", "BufNewFile" }, 
+    event = { "BufReadPre", "BufNewFile" },
     dependencies = {
       -- Optional but recommended for installing servers easily
       "williamboman/mason.nvim",
@@ -226,7 +226,8 @@ return {
       },
     },
     opts = {
-      cmd = {'avito', '--skip-self-update', 'llm', 'codex'},
+      -- cmd = {'avito', '--skip-self-update', 'llm', 'codex'},
+      cmd = {'codex', '--no-daemon'},
       keymaps     = {
         toggle = '<leader>aa', -- Keybind to toggle Codex window (Disabled by default, watch out for conflicts)
         quit = '<C-q>', -- Keybind to close the Codex window (default: Ctrl + q)
@@ -240,6 +241,27 @@ return {
       use_buffer  = false,      -- Capture Codex stdout into a normal buffer instead of a terminal buffer
     },
   },
+  -- {
+  --   "command-z-z/codex.nvim",
+  --   lazy = false,
+  --   config = function()
+  --     require("codex").setup({
+  --       auto_start = true,
+  --       approval = {
+  --         policy = "prompt",
+  --         sandbox = "workspace-write",
+  --       },
+  --       log_level = "debug",
+  --       codex_cmd = "codex",
+  --       terminal = {
+  --         provider = "native",
+  --         split_side = "right",
+  --         split_width_percentage = 0.50,
+  --         auto_close = false,
+  --       },
+  --     })
+  --   end,
+  -- },
   -- {
   --   "yetone/avante.nvim",
   --   -- if you want to build from source then do `make BUILD_FROM_SOURCE=true`

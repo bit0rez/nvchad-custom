@@ -4,6 +4,10 @@
 ---@type ChadrcConfig
 local M = {}
 
+M.term = {
+  sizes = { vsp = 0.5 },
+}
+
 M.base46 = {
   theme = "chadracula",
 
