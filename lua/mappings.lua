@@ -179,3 +179,9 @@ local M = {
 for m, params in pairs(M.n) do
   map("n", m, params[1])
 end
+
+for mode, mappings in pairs(require("mappings.codex").modes) do
+  for key, binding in pairs(mappings) do
+    map(mode, key, binding[1], { desc = binding[2], silent = true })
+  end
+end
